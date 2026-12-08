@@ -3,12 +3,17 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
+    "sync-images": "node scripts/sync-images.mjs",
+    "predev": "node scripts/sync-images.mjs",
     "dev": "next dev",
+    "prebuild": "node scripts/sync-images.mjs",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "art": "tsx scripts/export-art.tsx"
   },
   "dependencies": {
+    "lucide-react": "^1.89.0",
     "next": "16.5.1",
     "react": "19.3.1",
     "react-dom": "19.3.1"
@@ -21,6 +26,10 @@
     "eslint": "^10",
     "eslint-config-next": "16.5.1",
     "tailwindcss": "4.3.3",
+    "tsx": "^4.23.15",
     "typescript": "^5"
+  },
+  "engines": {
+    "node": ">=20.9"
   }
 }
