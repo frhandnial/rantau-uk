@@ -4,6 +4,7 @@ import { Menu, Ticket, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { NAV } from "@/lib/nav";
 import { Logo } from "./Logo";
+import { SearchBar } from "./SearchBar";
 
 export function SiteHeader() {
   const [active, setActive] = useState("");
@@ -11,6 +12,14 @@ export function SiteHeader() {
   const menu = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
+    // Off-screen sections have only estimated heights until they are laid out (.cv), which
+    // can make a jump land in the wrong place. Lay them all out before the first jump.
+    const root = document.documentElement;
+    const layOutAll = (event: Event) => {
+      if (event.target instanceof Element && event.target.closest('a[href^="#"]')) root.classList.add("cv-off");
+    };
+    document.addEventListener("click", layOutAll, true);
+
     // Highlight the menu item for the section in the middle of the screen.
     const spy = new IntersectionObserver(
       (entries) => {
@@ -40,6 +49,7 @@ export function SiteHeader() {
     document.querySelectorAll("[data-night]").forEach((el) => dark.observe(el));
 
     return () => {
+      document.removeEventListener("click", layOutAll, true);
       spy.disconnect();
       dark.disconnect();
     };
@@ -58,7 +68,7 @@ export function SiteHeader() {
         Demo content — fictional organisation
         <span className="hidden font-medium sm:inline"> · Rantau UK was invented for the WEB &apos;26 hackathon</span>
       </p>
-      <div className="container-x flex h-16 items-center justify-between gap-4">
+      <div className="container-x flex h-16 items-center justify-between gap-2 sm:gap-4">
         <Logo tone={night ? "dark" : "light"} />
         <nav aria-label="Main" className="hidden xl:block">
           <ul className="flex items-center gap-1">
@@ -69,7 +79,7 @@ export function SiteHeader() {
                   <a
                     href={`#${item.id}`}
                     aria-current={current ? "location" : undefined}
-                    className={`relative rounded-full px-3.5 py-2 text-[0.92rem] font-semibold transition-colors ${
+                    className={`relative rounded-full px-3 py-2 text-[0.92rem] font-semibold transition-colors ${
                       current
                         ? night
                           ? "bg-white/10 text-sun"
@@ -87,6 +97,7 @@ export function SiteHeader() {
           </ul>
         </nav>
         <div className="flex items-center gap-2">
+          <SearchBar night={night} />
           <a href="#tickets" className="btn btn-sun hidden min-h-11 px-5 py-2.5 sm:inline-flex">
             <Ticket aria-hidden="true" /> Get tickets
           </a>

@@ -1,6 +1,9 @@
+import { chatAiConfigured } from "@/lib/chat-ai";
 import { site } from "@/lib/content";
 import { DawnBand, DuskBand } from "@/components/art/Scenes";
+import { Chat } from "@/components/Chat";
 import { FormDialog } from "@/components/forms";
+import { Intro } from "@/components/Intro";
 import { SiteHeader } from "@/components/SiteHeader";
 import { About } from "@/components/sections/About";
 import { Committee } from "@/components/sections/Committee";
@@ -14,6 +17,7 @@ import { Vision } from "@/components/sections/Vision";
 export default function Home() {
   return (
     <>
+      <Intro tagline={site.about.tagline} />
       <a href="#main" className="skip-link">
         Skip to content
       </a>
@@ -33,6 +37,7 @@ export default function Home() {
       </main>
       <SiteFooter />
       <FormDialog chapters={site.about.chapters} />
+      <Chat ai={chatAiConfigured()} />
     </>
   );
 }

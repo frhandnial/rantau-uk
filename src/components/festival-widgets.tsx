@@ -1,7 +1,7 @@
 "use client";
 
 import { CircleCheck, Minus, Plus, Ticket as TicketIcon } from "lucide-react";
-import { useId, useRef, useState, useSyncExternalStore, type KeyboardEvent } from "react";
+import { useEffect, useId, useRef, useState, useSyncExternalStore, type KeyboardEvent } from "react";
 import { EARLY_BIRD_END, FESTIVAL_END, FESTIVAL_START, priceValue, type ProgrammeDay, type Ticket } from "@/lib/content";
 
 /* ---------- current time, read only in the browser (null while prerendering) ---------- */
@@ -79,10 +79,24 @@ export function Countdown() {
 }
 
 /* ---------- Programme tabs ---------- */
+const DAY_EVENT = "rantau:programme-day";
+
+/** Switch the programme to a day (0 = Saturday), e.g. from a search result. */
+export const showProgrammeDay = (day: number) => window.dispatchEvent(new CustomEvent(DAY_EVENT, { detail: { day } }));
+
 export function ProgrammeTabs({ days }: { days: ProgrammeDay[] }) {
   const [selected, setSelected] = useState(0);
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
   const base = useId();
+
+  useEffect(() => {
+    const show = (event: Event) => {
+      const day = (event as CustomEvent<{ day?: number }>).detail?.day ?? 0;
+      if (day >= 0 && day < days.length) setSelected(day);
+    };
+    window.addEventListener(DAY_EVENT, show);
+    return () => window.removeEventListener(DAY_EVENT, show);
+  }, [days.length]);
 
   const onKey = (event: KeyboardEvent<HTMLButtonElement>, index: number) => {
     let next = index;

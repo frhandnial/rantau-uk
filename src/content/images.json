@@ -1,1 +1,11 @@
-{}
+{
+  "about-home": "/images/about-home.jpg",
+  "festival-makan": "/images/festival-makan.jpg",
+  "festival-night": "/images/festival-night.jpg",
+  "festival-stage": "/images/festival-stage.jpg",
+  "festival-talks": "/images/festival-talks.jpg",
+  "festival-wau": "/images/festival-wau.jpg",
+  "hero": "/images/hero.jpg",
+  "wall-festival": "/images/wall-festival.jpg",
+  "wall-vision": "/images/wall-vision.jpg"
+}

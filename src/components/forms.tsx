@@ -44,13 +44,15 @@ const FORMS = {
 export type FormKind = keyof typeof FORMS;
 const EVENT = "rantau:open-form";
 
+export const openForm = (kind: FormKind) => window.dispatchEvent(new CustomEvent(EVENT, { detail: { kind } }));
+
 export function OpenFormButton({ kind, className = "btn btn-sun", children }: { kind: FormKind; className?: string; children: ReactNode }) {
   return (
     <button
       type="button"
       className={className}
       aria-haspopup="dialog"
-      onClick={() => window.dispatchEvent(new CustomEvent(EVENT, { detail: { kind } }))}
+      onClick={() => openForm(kind)}
     >
       {children}
     </button>

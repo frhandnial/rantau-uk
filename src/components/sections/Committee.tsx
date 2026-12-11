@@ -36,7 +36,7 @@ export function Committee() {
           {c.members.map((m, i) => {
             const info = memberInfo(m);
             return (
-              <li key={m.name} className="reveal">
+              <li key={m.name} id={`member-${info.slug}`} className="anchor reveal">
                 <CommitteeCard
                   name={m.name}
                   short={info.short}

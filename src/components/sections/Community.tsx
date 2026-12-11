@@ -8,7 +8,7 @@ import { SectionHeading } from "../SectionHeading";
 export function Testimonials() {
   const t = site.optional_extras.testimonials;
   return (
-    <section aria-labelledby="voices-title" data-night className="night bg-night pb-24 text-mist">
+    <section id="voices" aria-labelledby="voices-title" data-night className="night bg-night pb-24 text-mist">
       <div className="container-x">
         <h2 id="voices-title" className="text-center text-3xl font-semibold sm:text-4xl">
           Voices of <span lang="ms" className="italic text-sun">anak rantau</span>

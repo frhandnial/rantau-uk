@@ -7,6 +7,10 @@ A one-page site for the brief in `content.json` (copied to `src/content/content.
 page comes from that file. The design idea is **day to night**: the page starts as a warm, sunny
 village and turns into a night market (pasar malam) at Festival Rantau.
 
+**Welcome screen:** on the first visit the Rantau UK kite draws itself; click or tap it to fly in
+(`src/components/Intro.tsx`). It shows once per visit, is skipped for reduced motion and for links into
+the page, and can be replayed by adding `?intro` to the address.
+
 Built with Next.js 16 (App Router), TypeScript and Tailwind CSS v4. Every page is prerendered at build
 time; only the interactive parts load JavaScript (menu, countdown, programme tabs, ticket picker, quote
 cards and the demo form).
@@ -28,8 +32,18 @@ automatically, shrinking large photos to web size. Commit `public/images` so Ver
 Any picture that is missing gets a designed fallback (illustration, songket tile or initials badge),
 so the site always looks finished.
 
-The big drawings (hero scene, string lights, sunset silhouette, festival map) live in
+The big drawings (hero scene, string lights, sunset silhouette, festival site plan, UK chapters map) live in
 `src/components/art` and are exported to static files in `public/art` with `npm run art`.
+
+The UK coastline comes from [Natural Earth](https://www.naturalearthdata.com/) (public domain);
+`scripts/make-uk-shapes.mjs` turns it into `src/content/uk-shapes.json`.
+
+**Logo:** the header, footer and sharing card use the badge (`public/art/logo-badge.svg`), the tab icon is a simpler
+round version (`src/app/icon.svg`) and the welcome screen uses the carved kite (`public/art/logo-heritage.svg`).
+Both art files are made by `..\logos\source\export_site.py`.
+
+**Before submitting:** check the licence of every photo. The brief allows your own, AI-generated or
+royalty-free pictures only.
 
 ## Deploy on Vercel
 

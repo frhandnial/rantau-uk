@@ -1,5 +1,5 @@
 import { CalendarDays, Clock, HandHeart, MapPin, MessagesSquare, MicVocal, Soup, Store, Ticket } from "lucide-react";
-import { promptToAlt, site } from "@/lib/content";
+import { site } from "@/lib/content";
 import { Photo, PhotoFallback, type IconType, type Tone } from "../Photo";
 import { FestivalMap } from "../art/FestivalMap";
 import { KiteIcon, Lantern } from "../art/Ornaments";
@@ -7,40 +7,46 @@ import { StringLights } from "../art/Scenes";
 import { Countdown, ProgrammeTabs, TicketPicker } from "../festival-widgets";
 import { OpenFormButton } from "../forms";
 
-const highlightArt: Record<string, { image: string; icon: IconType; tone: Tone; alt: string; layout: string }> = {
+const highlightArt: Record<
+  string,
+  { image: string; icon: IconType; tone: Tone; alt: string; layout: string; position?: string }
+> = {
   "Jalan Makan": {
-    image: "festival-satay",
+    image: "festival-makan",
     icon: Soup,
     tone: "hibiscus",
-    alt: "Close-up of satay grilling over charcoal with smoke in the evening light",
+    alt: "Two plates of nasi kandar with fried chicken, cabbage and salted egg, beside glasses of teh tarik",
     layout: "lg:col-span-2 lg:row-span-2 min-h-[22rem] lg:min-h-[32rem]",
+    position: "object-[50%_72%]",
   },
   "Pentas Utama — Main Stage": {
     image: "festival-stage",
     icon: MicVocal,
     tone: "navy",
-    alt: "A sape player and traditional dancers on an outdoor stage at dusk",
-    layout: "min-h-[18rem] lg:min-h-[15rem]",
+    alt: "Silhouettes of dancers holding hands in a line on a smoky, spotlit stage",
+    layout: "min-h-[20rem] lg:min-h-[19rem]",
+    position: "object-top",
   },
   "Kampung Kids": {
     image: "festival-wau",
     icon: KiteIcon,
     tone: "leaf",
-    alt: "Children flying handmade wau kites in a park",
-    layout: "min-h-[18rem] lg:min-h-[15rem]",
+    alt: "Children playing together in a village, pulling friends along on a board with a palm frond",
+    layout: "min-h-[22rem] lg:min-h-[19rem]",
+    position: "object-[50%_22%]",
   },
   "Rantau Talks": {
     image: "festival-talks",
     icon: MessagesSquare,
     tone: "peach",
-    alt: "A speaker with a microphone in a small marquee, audience on folding chairs",
+    alt: "A speaker on stage while people in the audience raise their hands",
     layout: "min-h-[18rem] lg:min-h-[15rem]",
   },
   "Pasar Malam": {
     image: "festival-night",
     icon: Lantern,
     tone: "navy",
-    alt: "Night market stalls under warm string lights",
+    alt: "Paper lanterns and strings of lights above night market stalls",
     layout: "lg:col-span-2 min-h-[18rem] lg:min-h-[15rem]",
   },
 };
@@ -55,7 +61,13 @@ export function Festival() {
     <section id="festival" aria-labelledby="festival-title" data-night className="cv night relative bg-night text-mist [contain-intrinsic-size:auto_5200px]">
       <StringLights className="absolute inset-x-0 top-0 h-20 sm:h-28" />
 
-      {/* intro */}
+      {/* intro, over the night-market wallpaper */}
+      <div className="relative isolate">
+        <div aria-hidden="true" className="absolute inset-0 -z-10 overflow-hidden lg:left-[40%]">
+          <Photo name="wall-festival" alt="" sizes="(min-width: 1024px) 62vw, 100vw" quality={85} fallback={null} />
+          <div className="absolute inset-0 bg-night/60 lg:bg-transparent lg:bg-[linear-gradient(90deg,var(--color-night)_0%,rgb(8_11_38/0.6)_14%,rgb(8_11_38/0)_42%)]" />
+          <div className="absolute inset-0 bg-[linear-gradient(180deg,var(--color-night)_0%,transparent_10%,transparent_86%,var(--color-night)_100%)]" />
+        </div>
       <div className="container-x relative grid gap-12 pt-32 pb-20 sm:pt-40 lg:grid-cols-12 lg:gap-14">
         <div className="lg:col-span-6">
           <p className="eyebrow">05 · Flagship event · {f.edition}</p>
@@ -99,29 +111,20 @@ export function Festival() {
           </div>
         </div>
 
-        <div className="lg:col-span-6">
-          <div className="relative overflow-hidden rounded-[2rem] ring-1 ring-white/10 lg:h-full lg:min-h-[30rem]">
-            <div className="relative aspect-[16/10] lg:absolute lg:inset-0 lg:aspect-auto">
-              <Photo
-                name="festival-wide"
-                alt={promptToAlt(f.image_prompts[0])}
-                sizes="(min-width: 1024px) 45vw, 92vw"
-                fallback={<PhotoFallback icon={Store} tone="hibiscus" iconClassName="size-24 lg:-translate-y-16" watermark="2027" />}
-              />
-            </div>
-            <div className="relative bg-ink p-6 lg:absolute lg:inset-x-0 lg:bottom-0 lg:bg-transparent lg:bg-gradient-to-t lg:from-night lg:via-night/80 lg:to-transparent lg:pt-20">
-              <p className="text-xs font-extrabold tracking-[0.18em] text-sun uppercase">Festival Rantau 2026 in numbers</p>
-              <dl className="mt-3 grid grid-cols-2 gap-4 sm:grid-cols-4">
-                {f.last_year.map((s) => (
-                  <div key={s.label} className="flex flex-col-reverse">
-                    <dt className="text-sm text-haze">{s.label}</dt>
-                    <dd className="font-display text-3xl font-semibold">{s.value}</dd>
-                  </div>
-                ))}
-              </dl>
-            </div>
+        <div className="self-end lg:col-span-5 lg:col-start-8">
+          <div className="rounded-[2rem] bg-night/92 p-6 ring-1 ring-white/15 sm:p-8">
+            <p className="text-xs font-extrabold tracking-[0.18em] text-sun uppercase">Festival Rantau 2026 in numbers</p>
+            <dl className="mt-5 grid grid-cols-2 gap-6">
+              {f.last_year.map((s) => (
+                <div key={s.label} className="flex flex-col-reverse">
+                  <dt className="text-sm text-haze">{s.label}</dt>
+                  <dd className="font-display text-4xl font-semibold">{s.value}</dd>
+                </div>
+              ))}
+            </dl>
           </div>
         </div>
+      </div>
       </div>
 
       <div className="container-x">
@@ -129,7 +132,7 @@ export function Festival() {
       </div>
 
       {/* highlights */}
-      <div className="container-x mt-24">
+      <div id="whats-on" className="anchor container-x mt-24">
         <h3 className="text-3xl font-semibold sm:text-4xl">What&apos;s on</h3>
         <ul className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           {f.highlights.map((h) => {
@@ -139,11 +142,16 @@ export function Festival() {
                 <Photo
                   name={art.image}
                   alt={art.alt}
-                  sizes="(min-width: 1024px) 40vw, (min-width: 768px) 50vw, 92vw"
-                  className="transition-transform duration-700 group-hover:scale-105"
+                  sizes={
+                    art.layout.includes("col-span-2")
+                      ? "(min-width: 1024px) 66vw, (min-width: 768px) 50vw, 100vw"
+                      : "(min-width: 1024px) 34vw, (min-width: 768px) 50vw, 100vw"
+                  }
+                  quality={85}
+                  className={`transition-transform duration-700 group-hover:scale-105 ${art.position ?? ""}`}
                   fallback={<PhotoFallback icon={art.icon} tone={art.tone} iconClassName="size-16 -translate-y-14 lg:size-20" />}
                 />
-                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-night via-night/85 to-transparent p-6 pt-24">
+                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-night/95 via-night/70 to-transparent p-6 pt-14 [text-shadow:0_1px_8px_rgb(8_11_38/0.9)]">
                   <h4 className="font-display text-2xl font-semibold text-mist">{h.title}</h4>
                   <p className="mt-1.5 max-w-md text-haze">{h.body}</p>
                 </div>
@@ -153,20 +161,22 @@ export function Festival() {
         </ul>
       </div>
 
-      {/* programme + map */}
-      <div className="container-x mt-24 grid gap-14 lg:grid-cols-2">
-        <div id="programme" className="anchor">
+      {/* programme */}
+      <div id="programme" className="anchor container-x mt-24 grid gap-8 lg:grid-cols-12">
+        <div className="lg:col-span-4">
           <h3 className="text-3xl font-semibold sm:text-4xl">Programme</h3>
           <p className="mt-2 text-haze">All times are UK time.</p>
-          <div className="mt-8">
-            <ProgrammeTabs days={f.programme} />
-          </div>
         </div>
-        <div>
-          <h3 className="text-3xl font-semibold sm:text-4xl">Find your way</h3>
-          <p className="mt-2 mb-8 text-haze">{f.venue}</p>
-          <FestivalMap />
+        <div className="lg:col-span-8">
+          <ProgrammeTabs days={f.programme} />
         </div>
+      </div>
+
+      {/* site map */}
+      <div id="site-map" className="anchor container-x mt-24">
+        <h3 className="text-3xl font-semibold sm:text-4xl">Find your way</h3>
+        <p className="mt-2 mb-8 text-haze">{f.venue}</p>
+        <FestivalMap />
       </div>
 
       {/* tickets */}

@@ -10,13 +10,15 @@ type PhotoProps = {
   alt: string;
   sizes: string;
   preload?: boolean;
+  /** 85 for the big wallpapers, so they stay crisp. */
+  quality?: 75 | 85;
   className?: string;
   /** Shown when the picture has not been added yet. */
   fallback: ReactNode;
 };
 
 /** A picture that fills its (relative) parent, or a designed fallback if the file is missing. */
-export function Photo({ name, alt, sizes, preload = false, className = "", fallback }: PhotoProps) {
+export function Photo({ name, alt, sizes, preload = false, quality = 75, className = "", fallback }: PhotoProps) {
   const src = imageSrc(name);
   if (!src) return <>{fallback}</>;
   return (
@@ -25,6 +27,7 @@ export function Photo({ name, alt, sizes, preload = false, className = "", fallb
       alt={alt}
       fill
       sizes={sizes}
+      quality={quality}
       preload={preload}
       loading={preload ? "eager" : "lazy"}
       fetchPriority={preload ? "high" : "auto"}

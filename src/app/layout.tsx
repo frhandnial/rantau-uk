@@ -52,6 +52,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en-GB"
       data-scroll-behavior="smooth"
+      // the welcome-screen script adds a class before React starts
+      suppressHydrationWarning
       className={`${fraunces.variable} ${jakarta.variable}`}
     >
       <body>{children}</body>

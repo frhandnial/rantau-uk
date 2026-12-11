@@ -35,7 +35,7 @@ export function History() {
             const textFirst = i % 2 === 0;
             const hasPhoto = imageSrc(`history-${m.year}`) !== null;
             return (
-              <li key={m.year} className="relative grid gap-6 pb-16 pl-12 last:pb-0 lg:grid-cols-2 lg:gap-24 lg:pl-0">
+              <li key={m.year} id={`year-${m.year}`} className="anchor relative grid gap-6 pb-16 pl-12 last:pb-0 lg:grid-cols-2 lg:gap-24 lg:pl-0">
                 <span
                   aria-hidden="true"
                   className="absolute top-3 left-[7px] size-5 rotate-45 border-[3px] border-navy bg-sun lg:left-1/2 lg:-translate-x-1/2"

@@ -1,36 +1,31 @@
 import { ArrowRight, Ticket } from "lucide-react";
-import { imageSrc, site } from "@/lib/content";
+import { site } from "@/lib/content";
 import { Photo } from "../Photo";
 import { HeroArt } from "../art/Scenes";
-import { WauMark } from "../art/WauMark";
 
 export function Hero() {
   const a = site.about;
   const [first, second] = a.tagline.split(/,\s*/);
-  const hasPhoto = imageSrc("hero") !== null;
 
   return (
     <section id="top" aria-labelledby="hero-title" className="relative isolate">
       <div className="relative flex flex-col lg:h-[calc(100svh-5.75rem)] lg:min-h-[42rem] lg:max-h-[58rem]">
-        {/* picture: below the text on phones, full-bleed behind it on desktop */}
-        <div className="relative order-2 h-[21rem] overflow-hidden sm:h-[26rem] lg:absolute lg:inset-0 lg:order-none lg:h-auto">
+        {/* wallpaper: below the text on phones, the right-hand side behind it on desktop */}
+        <div className="relative order-2 h-[21rem] overflow-hidden sm:h-[26rem] lg:absolute lg:inset-y-0 lg:right-0 lg:left-[42%] lg:order-none lg:h-auto">
           <Photo
             name="hero"
             preload
-            sizes="100vw"
-            alt="Malaysians from different backgrounds sharing kuih and teh tarik on picnic blankets in a sunny British park"
-            className="object-[70%_50%]"
+            sizes="(min-width: 1024px) 60vw, 100vw"
+            quality={85}
+            alt="A circle of Malaysians in the traditional dress of many communities, smiling down at the camera under a blue sky"
+            className="object-[50%_45%]"
             fallback={<HeroArt />}
           />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 hidden bg-[linear-gradient(90deg,var(--color-cream)_0%,rgb(251_247_239/0.45)_8%,rgb(251_247_239/0)_20%)] lg:block"
+          />
         </div>
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 hidden lg:block"
-          style={{
-            background:
-              "linear-gradient(90deg, var(--color-cream) 0%, var(--color-cream) 34%, rgb(251 247 239 / 0.82) 48%, rgb(251 247 239 / 0) 66%)",
-          }}
-        />
 
         <div className="container-x relative z-10 flex flex-1 items-center pt-12 pb-12 lg:pb-28">
           <div className="max-w-[36rem]">
@@ -63,16 +58,6 @@ export function Hero() {
             </p>
           </div>
         </div>
-
-        {/* a kite over the photo (the fallback illustration already has its own) */}
-        {hasPhoto ? (
-          <div aria-hidden="true" className="pointer-events-none absolute top-[8%] left-[54%] z-10 hidden lg:block">
-            <svg className="absolute top-[6rem] left-12 h-72 w-40 overflow-visible" viewBox="0 0 160 288" fill="none">
-              <path d="M8 0c30 90 110 110 80 200s50 70 72 88" stroke="#fbf7ef" strokeOpacity=".8" strokeWidth="1.6" strokeDasharray="3 6" />
-            </svg>
-            <WauMark className="sway relative w-28 drop-shadow-[0_20px_22px_rgba(11,16,51,0.35)]" />
-          </div>
-        ) : null}
       </div>
 
       {/* key facts */}
